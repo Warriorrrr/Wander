@@ -1,10 +1,10 @@
 package au.lupine.wander;
 
 import dev.jorel.commandapi.CommandAPI;
-import dev.jorel.commandapi.CommandAPIBukkitConfig;
 import au.lupine.wander.listener.WanderingTraderListener;
 import au.lupine.wander.manager.CommandManager;
 import au.lupine.wander.manager.TradeManager;
+import dev.jorel.commandapi.CommandAPIPaperConfig;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -28,8 +28,7 @@ public final class Wander extends JavaPlugin {
     public void onLoad() {
         instance = this;
 
-        CommandAPIBukkitConfig config = new CommandAPIBukkitConfig(this);
-        CommandAPI.onLoad(config);
+        CommandAPI.onLoad(new CommandAPIPaperConfig(this).silentLogs(true));
     }
 
     private void registerListeners(Listener... listeners) {
